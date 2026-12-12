@@ -31,9 +31,13 @@ export function ResilientImage({ src, alt, className = '', fallbackTitle }: Resi
     );
   }
 
+  const resolvedSrc = src.startsWith('./')
+    ? `${import.meta.env.BASE_URL}${src.slice(2)}`
+    : src;
+
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
